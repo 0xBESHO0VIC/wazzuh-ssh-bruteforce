@@ -66,7 +66,7 @@ Confirm the target machine shows up with **Status: Active**.
 From the attacker machine (Kali), using Hydra:
 
 ```bash
-hydra -l bashar -P /home/kali/wordlist.txt -t 4 <target-IP> ssh
+hydra -l <username> -P /home/kali/wordlist.txt -t 4 <target-IP> ssh
 ```
 
 | Flag | Meaning |
@@ -106,7 +106,7 @@ rule.id:(5551 OR 5712 OR 40112)
 > 💡 **Key lesson learned:** Wazuh's default ruleset already includes correlation logic for this exact attack pattern — no custom rule was needed to *detect* it. The default rule is mapped to MITRE ATT&CK **T1110 (Brute Force)** and **T1078 (Valid Accounts)**.
 
 ---
-
+## This is an option in wazuh this event is a high severity if you need to esclate it to critical this is the method 
 ## 🚨 Escalating to a Critical Alert
 
 Rather than writing detection logic from scratch, the existing rule (40112) was **overridden** to raise its severity to Critical, since a successful login after brute-force attempts is a strong signal of active compromise.
@@ -138,18 +138,6 @@ Verify in Wazuh Dashboard:
 ```
 rule.id:100112
 ```
-
----
-
-## 📸 Screenshots
-
-> *(Add your screenshots in a `screenshots/` folder and reference them below)*
-
-- `screenshots/01-hydra-attack.png` – Hydra brute-force attack execution
-- `screenshots/02-failed-attempts.png` – Multiple failed SSH login alerts
-- `screenshots/03-successful-login-alert.png` – Default rule (40112) detecting success-after-failure
-- `screenshots/04-critical-alert.png` – Custom escalated Critical alert (rule 100112)
-
 ---
 
 ## 🧠 Observation
